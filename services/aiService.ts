@@ -3,7 +3,7 @@ import { StringOutputParser } from '@langchain/core/output_parsers';
 import { ChatGoogleGenerativeAI } from '@langchain/google-genai';
 import { ChatMessage, Recipe, UserProfile } from '../types';
 
-const GEMINI_API_KEY = 'AIzaSyCwg1omBoK9kSWwmjJ3BWFb0CO7oEAAJVU';
+const GEMINI_API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY ?? '';
 
 class AIService {
   private model: ChatGoogleGenerativeAI;
