@@ -6,17 +6,17 @@ import { ChatMessage, Recipe, UserProfile } from '../types';
 const GEMINI_API_KEY = process.env.EXPO_PUBLIC_GEMINI_API_KEY ?? '';
 
 class AIService {
-  private model: ChatGoogleGenerativeAI;
-  private parser: StringOutputParser;
+  private client?: ChatGoogleGenerativeAI;
+  private parser = new StringOutputParser();
 
-  constructor() {
-    this.model = new ChatGoogleGenerativeAI({
+  private get model(): ChatGoogleGenerativeAI {
+    this.client ??= new ChatGoogleGenerativeAI({
       apiKey: GEMINI_API_KEY,
       model: 'gemini-pro',
       temperature: 0.7,
       maxOutputTokens: 2048,
     });
-    this.parser = new StringOutputParser();
+    return this.client;
   }
 
   private createSystemPrompt(userProfile: UserProfile | null, language: string): string {
